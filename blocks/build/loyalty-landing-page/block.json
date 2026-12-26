@@ -1,0 +1,30 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "sewpgens-loyalty/landing-page",
+  "version": "1.0.0",
+  "title": "Loyalty Program Landing Page",
+  "category": "sewpgens-loyalty",
+  "icon": "star-filled",
+  "description": "Displays a loyalty program landing page with points balance and earning opportunities.",
+  "supports": {
+    "html": false
+  },
+  "textdomain": "sewpgens-loyalty-program",
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "attributes": {
+    "showPointsHistory": {
+      "type": "boolean",
+      "default": true
+    },
+    "showEarningActions": {
+      "type": "boolean",
+      "default": true
+    },
+    "showRedemption": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "sewpgens/points-earning-notice",
+  "version": "1.0.0",
+  "title": "Points Earning Notice",
+  "category": "sewpgens-loyalty",
+  "icon": "star-filled",
+  "description": "Display points that will be earned for the current order",
+  "textdomain": "sewpgens-loyalty-program",
+  "script": "file:./index.js",
+  "supports": {
+    "html": false
+  }
+}

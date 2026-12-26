@@ -1,0 +1,208 @@
+*** Loyalty Program for WooCommerce Changelog ***
+
+2026-11-27 - version 1.3.15
+* Fix - Orders created outside the checkout (one-click checkouts, POS, REST API, admin) now earn points.
+* Fix - "Refund in store points" now uses the redemption conversion rate instead of the earning rate.
+* Fix - Orders earn points on the price charged on each line, so pricing and quantity discount plugins no longer award points on the full price.
+* Fix - WooCommerce Product Add-ons: add-ons no longer earn points when Product Add-ons loads after the loyalty plugin.
+* Fix - WPML: the My Account Loyalty Program tab now uses the translated endpoint slug.
+* Fix - Guest orders no longer store points data when "Assign points to guests" is off.
+* Fix - Woo Discount Rules: product and shop pages show points for the discounted price.
+* Fix - Floating widget: no more PHP warnings with widget settings saved by an older version.
+* Dev - Added the sewpgens_loyalty_product_price filter.
+
+2026-11-08 - version 1.3.14
+* Fix - WPC Composite Products: the product-page points notice follows the price of the selected components, including the composite discount, instead of the composite product's stored price. The same notice is used by the product earning shortcode. Fixed points on the composite product are unchanged.
+
+2026-10-27 - version 1.3.13
+* Fix - WPC Composite Products and WPC Product Bundles: the cart and checkout points estimate now uses the amount charged on each line. It was still reading the catalog price, so a composite or bundle could count the container and its components at full price. Order points were already correct in 1.3.12.
+* Fix - The block checkout points notice now follows the "show points in the cart" setting, same as the classic cart and checkout notice.
+
+2026-10-22 - version 1.3.12
+* Fix - Points earned on an order with a coupon or points discount could be 1 point too high with Round Up when prices include tax: a 20.00 product with 1.00 off at 5 points per 1 showed and earned 96 points instead of 95. The amount before the discount was read as a fraction of a cent below the price (WooCommerce keeps the price without tax unrounded but the tax rounded), so 95.01 points rounded up. The discount is now worked out from the product lines, rounded to cents, so shipping, shipping tax and fees no longer affect it either.
+* Fix - WooCommerce Product Add-ons: the cart and checkout showed points for the product price plus the price of the selected add-ons (e.g. 360 points for a 20.00 product with a 52.00 add-on), while the completed order correctly earned points on the product price only (100). Checkout now shows the same points the order earns. Add-ons don't earn points.
+* Fix - Klaviyo integration now uses Klaviyo API revision 2026-10-15. It used revision 2024-05-15, which Klaviyo has retired. Profile and event syncing works the same, nothing to change on your side.
+* Fix - WPC Composite Products and WPC Product Bundles: orders earned roughly double the points. Points were calculated from each product's catalog price, so the composite/bundle container and each of its components were counted at full price, ignoring how the plugin splits the price between them and any composite or bundle discount. Points for these lines are now calculated from the amount actually charged on each order line.
+* Dev - Added the sewpgens_loyalty_item_unit_price filter to calculate a cart or order line's points from a custom per-unit price instead of the catalog price.
+* Fix - Ranks with the "One calendar year" period only counted the previous year's activity after the program's first year, so a customer who reached a rank during the current year was not promoted until January 1. Ranks now apply immediately in every year: the rank is based on the previous year or the current year, whichever is higher, and lasts for the rest of the year it was reached and the whole following year, as described in the setting.
+* Fix - Revenue-based ranks added up order totals in whatever currency each order was paid in, so on multi-currency stores orders in other currencies counted at their face value. Orders are now converted to the store's base currency with the value the currency plugin saved on the order at checkout (FOX / WOOCS exchange rate, or the Aelia base-currency total). The original orders are not changed.
+* Fix - Revenue-based ranks now deduct partial refunds. Previously a partially refunded order still counted at its full total.
+* Fix - Earned points are now rounded once for the whole order instead of per product unit. Rounding each unit separately made the total drift from the order amount when an order had several units or items: with a rate such as 1 point per 20, 2 x 150 earned 14 points instead of 15, and with Round Up, ten items of 0.50 earned 10 points instead of 5. The order total now earns exactly what the earning rate gives for the amount paid. The "Earn X points" message on product pages still shows the points for one unit. Stores using Round Up with many low-priced items may see slightly fewer points per order than before.
+* Dev - Added the sewpgens_loyalty_calculated_rank filter to customize the rank calculated for a user, and the WPGL_Ranks_Core::get_user_total_between() helper to get a user's rank total between two dates.
+
+2026-10-04 - version 1.3.11
+* Feature - Added a layout="archive" option to the [WPGENS_PRODUCT_EARNING] shortcode. It shows the short shop/category points message, so stores whose page builder renders its own product loop (e.g. ShopBuilder) can place it in the loop template where the built-in archive placement does not appear.
+* Fix - Brevo: the LOYALTY_POINTS_LAST_UPDATED Date attribute was never populated because it was sent as a full ISO timestamp, which Brevo silently ignores for Date attributes. It is now sent as YYYY-MM-DD. LOYALTY_BIRTHDAY is now also included in every points sync, so birthdays saved before the integration was enabled reach Brevo too, and it is listed in the Brevo integration instructions.
+* Fix - Points-only products could disappear from the cart with the message that they can only be purchased with points, even when the customer had enough points. The points discount for these products was kept for only one hour and only in a transient, which object caches such as Redis can also evict; since 1.3.6 the orphaned discount was then removed together with the product. The discount data now uses the same storage as regular points redemptions (transient plus WooCommerce session, 48 hours).
+* Fix - Changing the quantity of a points-only product, or removing another product from the cart, recalculated its discount from the global conversion rate instead of the product price. For products with their own points-per-currency value this under- or over-discounted the cart (for example, discounting other products too). The discount now always equals the price of the points-only items.
+* Fix - Redeemed points could be reused on orders that were paid after being cancelled. When an unpaid order was cancelled (for example automatically by WooCommerce's "Hold stock" timeout), its redeemed points were returned, but a later payment on that order (late gateway notification or payment retry) moved it back to Processing without deducting them again. The customer kept the discount and the points, and could repeat this. Points returned on a cancelled or failed order are now deducted again whenever the order reaches a paid status (processing, completed or on-hold), including indirect paths such as Failed → Pending payment → Processing.
+* Fix - If a customer spent the returned points before the failed or cancelled order was paid, the re-deduction previously failed silently. The available balance is now deducted and an order note records how many points are missing so the store can review the order.
+* Fix - Resubmitting checkout on a previously failed order no longer risks deducting the redeemed points twice once the order is paid.
+* Fix - The email preview and "Send test email" showed {{expiry_date}} and {{redemption_date}} in a fixed English format (e.g. "October 28, 2026"). They now use the WordPress date format and site language, matching the emails customers receive.
+* Fix - On multilingual sites (WPML), the "Place Order" link in the "How to earn" list always pointed to the single URL saved in the Place Order Page URL setting, so visitors could be sent to another language version of the shop. The link now points to the page in the visitor's current language.
+* Tweak - Updated translations: regenerated the translation templates and completed the German, Spanish, French, Italian and Dutch translations for all current strings. Several newer strings, such as the "Ranks" and "Points History" tabs on the points page, were previously missing and showed in English.
+* Tweak - Added the sewpgens_loyalty_rededuct_points_statuses filter (statuses that trigger re-deduction) and the sewpgens_loyalty_points_rededuct_shortfall action (fired when returned points cannot be fully deducted again).
+
+2026-09-12 - version 1.3.10
+* Feature - Added multi-currency support for YITH WooCommerce Multi Currency Switcher: points are now calculated on the store base currency, so the same purchase earns the same points regardless of the currency the customer checks out in.
+* Fix - Earning and reward action titles (e.g. "Place Order", "Free Shipping") now display in the visitor's language on both the loyalty landing page and the floating widget when translated via WPML String Translation (domain "sewpgens-loyalty-program"). Previously the saved translations were registered but never applied on the frontend.
+* Fix - The points label no longer showed the plural form for a single point (e.g. "1 Punkte" instead of "1 Punkt"). The singular/plural choice now compares the amount loosely, so a value of 1 stored as a float or numeric string is treated as singular in the earn-rate display, the widget and the rank screens.
+* Tweak - Added a sewpgens_loyalty_action_title filter so TranslatePress and custom setups can translate action and reward titles without WPML.
+
+2026-09-05 - version 1.3.9
+* Feature - Added a "Backfill Loyalty Points" tool under WooCommerce > Status > Tools. Choose a start date and it awards points for existing orders in the background (batched via Action Scheduler).
+* Feature - Added support for Customer Reviews for WooCommerce (CusRev): approved reviews now earn loyalty points, and the points earning notice is shown above the CusRev review form.
+* Feature - Added multi-currency support for WPML (WooCommerce Multilingual & Multicurrency / WCML): points are now calculated on the store base currency for WCML stores, so the same purchase earns the same points in any currency.
+* Fix - Prevented repeated "table doesn't exist" database errors for the ranks tables on sites where the Ranks program is flagged active but its tables are not installed.
+* Fix - The cart "points to be earned" notice no longer appears beside the checkout button on themes that render the proceed-to-checkout area as a flex row (e.g. Bricks); it now always takes its own full-width row above the button.
+* Fix - order points being copied from a stale checkout session.
+
+2026-08-12 - version 1.3.8
+* Fix - Bumped WordPress tested up to 7.0.3 and WooCommerce tested up to 11.0
+* Fix - Free / zero-priced line items (e.g. items added by free-gift plugins) no longer earn points. Points were derived from the product's catalog price rather than the amount actually paid, so a €0 gift item still earned points on its normal price; the proportional-discount safety net missed it because the free line contributes nothing to the subtotal or total. Line items with a €0 paid total are now skipped in both the cart and order calculations
+
+2026-08-12 - version 1.3.7
+* Fix - update tested versions and fix QIT E2E test issues
+
+2026-08-11 - version 1.3.6
+* Fix - Checkout could fail silently on the block (React) checkout for a returning customer: the page scrolled to the top with no error and only a new email address worked. An applied points redemption coupon whose backing data had expired stayed in the cart as a "ghost" (invisible to the plugin, so no Remove button appeared) and aborted Store API checkout validation. Orphaned points coupons are now removed automatically on cart load and at checkout, the coupon's backing data now outlives the WooCommerce session, and the virtual coupon no longer trips block-checkout usage validation
+
+2026-07-19 - version 1.3.5
+* Fix - Points earning box now displays on CheckoutWC (Checkout for WooCommerce) checkout pages. It was hooked to an action CheckoutWC captures but never renders in its checkout summary, so only the redemption box appeared; it now renders in the coupon module area alongside the redemption box
+* Fix - Earn tab and loyalty widget now show the points earning rate adjusted for the customer's rank multiplier (e.g. a 2x rank shows the boosted rate) instead of the base rate, matching what they actually earn at checkout
+
+2026-06-25 - version 1.3.4
+* Fix - Rank points multiplier reward now correctly applies to purchase points (previously only applied to one-time rank achievement bonus points due to mismatched filter name)
+
+2026-04-15 - version 1.3.3
+* Feature - Multi-currency support: points earning and redemption rates now work correctly with currency switcher plugins
+* Fix - Points redemption widget now displays correctly on CheckoutWC (Checkout for WooCommerce) checkout pages
+
+2026-04-14 - version 1.3.2
+* Feature - Mailchimp integration now syncs customer birthday to the BIRTHDAY merge field (MM/DD format) when saved in My Account
+* Feature - Brevo integration now syncs customer birthday to the LOYALTY_BIRTHDAY contact attribute (YYYY-MM-DD format) when saved in My Account
+* Feature - Omnisend integration now syncs customer birthday to the loyaltyBirthday custom property when saved in My Account
+* Feature - Mailchimp integration now fires a points_updated member event on every points transaction (delta, balance_after, reason_title, source, awarded_at)
+* Feature - Mailchimp integration now fires a rank_achieved member event when a customer reaches a new rank tier
+* Feature - Brevo integration now fires a Points Updated track event on every points transaction
+* Feature - Brevo integration now fires a Rank Achieved track event when a customer reaches a new rank tier
+* Feature - Omnisend integration now fires a Points Updated custom event on every points transaction
+* Feature - Omnisend integration now fires a Rank Achieved custom event when a customer reaches a new rank tier
+
+2026-03-27 - version 1.3.1
+* Fix - Fixed points per product were ignored when global rate uses high order value threshold (e.g. 1 point per $125)
+
+2026-03-14 - version 1.3.0
+* Fix - Referral system UI bug fix
+
+2026-03-12 - version 1.2.9
+* Feature - Added support for WPML and Polylang string translations
+
+2026-03-10 - version 1.2.8
+* Feature - Archive/shop page points earning display with dedicated toggle and template
+* Fix - Points earning notice no longer leaks onto archive pages when themes render add-to-cart forms in loops
+* Fix - Variable products with all points disabled no longer show fallback earning message
+* Fix - Points icon disappearing due to wp_kses stripping SVG style attribute
+* Fix - Mailchimp List ID field not saving due to missing sanitization in save handler
+
+2026-03-02 - version 1.2.7
+* Fix - Rolling 12-month rank evaluation not promoting users who earned points today due to date range miscalculation
+* Fix - Rank stars/badges not showing as achieved on My Account page and widget when rank is manually assigned
+
+2026-02-28 - version 1.2.6
+* Feature - Edit member modal now supports changing user rank directly from the members table
+* Feature - Points import "Replace" mode now has a "Clear points history" toggle to delete previous log entries instead of creating misleading deduction records
+* Fix - Points import with "Replace" mode no longer inflates "Points Redeemed" stats with reset entries
+* Improvement - Rewards query now uses WooCommerce email restrictions instead of custom user ID meta, eliminating guest-to-user coupon migration
+* Improvement - Removed unused coupon meta fields for cleaner data footprint
+* Feature - Added _loyalty_source meta to coupons (points, referral, rank) for reward type identification
+
+2026-02-26 - version 1.2.5
+* Improvement - Revamped ranks system
+* Feature - Support for variable products in points earning notice on single product page
+* Fix - Referral page now correctly hides disabled advocate/friend coupon rewards instead of showing empty values
+* Fix - Referral system security: implemented fraud detection system rules that were previously only shown in UI but not enforced
+* Fix - Referral cookie no longer causes duplicate advocate rewards on subsequent purchases by referred friends
+
+2026-02-25 - version 1.2.4
+* Feature - Flexible points earning rate: set custom currency-to-points ratios (e.g. 200 EUR = 1 Point) without floating-point precision loss
+* Fix - Earning action "points per currency" conversion was truncated to 2 decimal places, causing incorrect rates for high-value thresholds
+
+2026-02-25 - version 1.2.3
+* Feature - Rolling 12-month rank evaluation period - ranks are based on a sliding window of the last 12 months of activity instead of fixed calendar years
+* Fix - Rank change log query now uses primary key (id) for ordering instead of log_time for more reliable results
+
+2026-02-24 - version 1.2.2
+* Feature - GDPR Opt-In enrollment gate - users must explicitly join the loyalty program before participating
+* Feature - Klaviyo integration now syncs customer birthday as a date property to the Klaviyo profile
+* Fix - Points history table column heading now uses plural points label instead of singular
+
+2026-02-21 - version 1.2.1
+* Fix - Guest referral coupon reward not being applied correctly
+* Fix - Subscription renewal fatal error caused by undefined WPGENS_LOYALTY_TEXT_DOMAIN constant on PHP 8+
+
+2026-02-19 - version 1.2.0
+* Fix - Widget now supports full translation via PO files (needed, required, spent, Exclusive Rank Status, Login Required, etc.)
+* Fix - Widget rank benefit descriptions (bonus, discount, free shipping, early access) are now translatable
+* Fix - Widget email referral strings (placeholder, success, error messages) are now translatable
+* Fix - Widget coupon formatting strings (Free shipping, % coupon, price coupon) are now translatable
+* Fix - Widget date formatting now uses WordPress locale instead of hardcoded en-GB
+* Fix - Removed hardcoded English fallback strings from Register, ReferralBox and RedeemPoints components
+* Improvement - Added i18n translation layer for the widget, passing all UI strings from PHP via wp_localize_script
+* Improvement - Added locale and currency symbol to widget configuration
+* Improvement - Updated POT generation script to use --ignore-domain and --skip-js flags for reliable string extraction
+
+2026-02-16 - version 1.1.1
+* Fix - Ranks frontend now displays store currency symbol instead of hardcoded $
+* Fix - Widget now uses store currency instead of hardcoded USD
+* Fix - Lifetime rank mode now respects program start date for revenue calculations
+* Fix - Admin ranks dashboard shows currency instead of "points" when ranking by amount spent
+* Fix - Rank milestone modal shows correct currency symbol and description for revenue mode
+* Fix - Ranks activity statistics now sorted from lowest to highest milestone
+
+2026-02-07 - version 1.1.0
+* Feature - Added referral statistics display showing successful referrals count on user dashboard
+* Feature - New backend functions to retrieve referral statistics and history
+* Improvement - Subtle referral count display on Refer a Friend tab
+* Fix - `sewpgens_loyalty_disable_earning_when_points_used` filter now also works with reward redemption coupons, not just direct points discount
+* Fix - Session points data was stored before the disable earning check, potentially allowing points to still be awarded
+
+2026-01-28 - version 1.0.9
+* Feature - Added "Usage Limit" field for discount coupons (points redemption, rank rewards, referrals) - allows setting how many times a coupon can be used (default: 1, set to 0 for unlimited)
+* Fix - Coupon "Used" status now correctly checks remaining uses instead of marking as used after first use
+
+2026-01-20 - version 1.0.8
+* Feature - Added optional date column to points import CSV for historical point dates
+* Feature - ThemeHigh Subscriptions integration
+* Fix - Test mode now properly hides checkout points redemption forms from non-admins
+* Fix - "Hide Points Redemption Form on checkout if zero points balance" now applies to guests
+
+2025-12-07 - version 1.0.7
+* Feature - Added referral box on single order screen
+
+2025-12-01 - version 1.0.6
+* Fix - Referral fix
+
+2025-11-24 - version 1.0.5
+* Fix - Minor bug fixes and improvements
+
+2025-11-24 - version 1.0.4
+* Feature - Added ability to automatically issue rank rewards
+* Feature - Added "Rank achieved" email that gets sent each time a user rank changes
+* Feature - Added a sewpgens_loyalty_rank_period filter to allow for dynamic start/end date modifications
+
+2025-11-11 - version 1.0.3
+* Fix - Calendar year rank mode now correctly locks ranks through the following year based on previous year's activity
+* Fix - Program start date now properly applies when set within the current calendar year
+
+2025-11-09 - version 1.0.2
+* Feature - Added role-based restrictions for points earning and redemption
+
+2025-11-01 - version 1.0.1
+* Feature - Added ability to purchase products directly with points (points-only products)
+* Feature - Added custom points cost per currency multiplier for individual products
+* Fix - Referral discount type: Changed 'percentage' to 'percent' to match WooCommerce standards
+* Fix - Updated default discount types in referral settings to use valid WooCommerce values
+
+2025-04-06 - version 1.0.0
+* Initial release

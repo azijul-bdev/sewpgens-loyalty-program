@@ -1,0 +1,19 @@
+{
+	"name": "sewpgens-loyalty-blocks",
+	"version": "1.0.0",
+	"description": "Blocks for Seative Loyalty Program",
+	"main": "index.js",
+	"scripts": {
+		"build": "wp-scripts build --webpack-src-dir=src --output-path=build",
+		"start": "wp-scripts start --webpack-src-dir=src --output-path=build",
+		"format": "wp-scripts format",
+		"lint:css": "wp-scripts lint-style",
+		"lint:js": "wp-scripts lint-js",
+		"packages-update": "wp-scripts packages-update"
+	},
+	"author": "Seative",
+	"license": "GPL-2.0-or-later",
+	"devDependencies": {
+		"@wordpress/scripts": "^26.0.0"
+	}
+}

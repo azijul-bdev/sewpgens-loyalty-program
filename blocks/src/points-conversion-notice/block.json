@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "sewpgens-loyalty/points-conversion-notice",
+	"version": "1.0.0",
+	"title": "Loyalty Points Conversion Notice",
+	"category": "sewpgens-loyalty",
+	"icon": "money-alt",
+	"description": "Displays a notice allowing customers to convert their loyalty points to discounts at checkout or cart.",
+	"supports": {
+		"html": false
+	},
+	"textdomain": "sewpgens-loyalty-program",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"attributes": {
+		"className": {
+			"type": "string"
+		}
+	}
+}

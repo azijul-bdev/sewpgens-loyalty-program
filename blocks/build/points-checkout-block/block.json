@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "sewpgens/points-checkout-block",
+  "version": "1.0.0",
+  "title": "Points Checkout",
+  "category": "sewpgens-loyalty",
+  "icon": "money-alt",
+  "description": "Allows customers to use their loyalty points during checkout.",
+  "textdomain": "sewpgens-loyalty-program",
+  "script": "file:./index.js",
+  "supports": {
+    "html": false
+  }
+}

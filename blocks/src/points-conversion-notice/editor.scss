@@ -1,0 +1,44 @@
+/**
+ * The following styles get applied inside the editor only.
+ */
+
+.sewpgens-loyalty-block-editor-preview {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border: 1px dashed #ccc;
+    border-radius: 4px;
+}
+
+.sewpgens-loyalty-block-editor-icon {
+    margin-right: 20px;
+
+    .dashicons {
+        font-size: 36px;
+        width: 36px;
+        height: 36px;
+        color: #be8b3b;
+    }
+}
+
+.sewpgens-loyalty-block-editor-content {
+    flex: 1;
+
+    h3 {
+        margin-top: 0;
+        margin-bottom: 10px;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    p {
+        margin: 0 0 10px;
+        font-size: 13px;
+    }
+
+    .sewpgens-loyalty-block-editor-note {
+        font-style: italic;
+        color: #666;
+    }
+}

@@ -1,0 +1,1145 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Loyalty Program for WooCommerce 1.1.5\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sewpgens-points-and-rewards-program\n"
+"POT-Creation-Date: 2025-07-27T12:28:42+00:00\n"
+"PO-Revision-Date: 2026-09-30 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: French\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Domain: sewpgens-loyalty-program\n"
+"X-Generator: Loco https://localise.biz/\n"
+"X-Loco-Version: 2.8.0; wp-6.8.1; php-8.2.17\n"
+
+#. Plugin Name of the plugin
+#: sewpgens-loyalty-program.php
+msgid "Loyalty Program for WooCommerce"
+msgstr "Seative Points et Récompenses pour WooCommerce"
+
+#. Plugin URI of the plugin
+#: sewpgens-loyalty-program.php
+msgid "https://woocommerce.com/products/sewpgens-points-and-rewards/"
+msgstr "https://woocommerce.com/products/sewpgens-points-and-rewards/"
+
+#. Description of the plugin
+#: sewpgens-loyalty-program.php
+msgid "Complete loyalty and rewards program for WooCommerce"
+msgstr "Programme complet de fidélité et de récompenses pour WooCommerce"
+
+#. Author of the plugin
+#: sewpgens-loyalty-program.php
+msgid "Seative"
+msgstr "Seative"
+
+#. Author URI of the plugin
+#: sewpgens-loyalty-program.php
+msgid "https://sewpgens.com"
+msgstr "https://sewpgens.com"
+
+#: blocks/class-blocks.php:48
+msgid "Points & Rewards"
+msgstr "Points & Récompenses"
+
+#: includes/admin/class-reset-points.php:22
+msgid "Reset Points & Rewards Data"
+msgstr "Réinitialiser les Données Points et Récompenses"
+
+#: includes/admin/class-reset-points.php:23
+msgid "Reset All Points Data"
+msgstr "Réinitialiser Toutes les Données Points"
+
+#: includes/admin/class-reset-points.php:24
+msgid "This tool will clear all points balances, activity logs, and related meta data. Use this when you want to start fresh with points and rewards."
+msgstr "Cet outil effacera tous les soldes de points, les journaux d'activité et les métadonnées associées. Utilisez ceci quand vous voulez recommencer avec les points et récompenses."
+
+#: includes/admin/class-points-backfill.php:124 includes/admin/class-points-backfill.php:229 includes/admin/class-reset-points.php:37
+msgid "You do not have permission to use this tool."
+msgstr "Vous n'avez pas la permission d'utiliser cet outil."
+
+#: includes/admin/class-reset-points.php:44
+msgid "All points data has been reset successfully."
+msgstr "Toutes les données de points ont été réinitialisées avec succès."
+
+#: includes/admin/class-reset-points.php:48
+msgid "Failed to reset points data. Please check the error logs."
+msgstr "Échec de la réinitialisation des données de points. Veuillez vérifier les journaux d'erreur."
+
+#: includes/class-frontend-assets.php:49
+msgid "Completed"
+msgstr "Terminé"
+
+#: includes/class-frontend-assets.php:50
+msgid "Error occurred. Please try again."
+msgstr "Une erreur s'est produite. Veuillez réessayer."
+
+#. translators: %s: Template path that does not exist
+#: includes/class-template-loader.php:49 includes/class-template-loader.php:59
+#, php-format
+msgid "%s does not exist."
+msgstr "%s n'existe pas."
+
+#: includes/integrations/class-migration.php:45
+msgid "Migrate WooCommerce Points & Rewards to Seative Points and Rewards"
+msgstr "Migrer WooCommerce Points & Récompenses vers Seative Points et Récompenses"
+
+#: includes/integrations/class-migration.php:47
+msgid "Migration Running..."
+msgstr "Migration en cours..."
+
+#: includes/integrations/class-migration.php:48
+msgid "Start Migration"
+msgstr "Démarrer la Migration"
+
+#: includes/integrations/class-migration.php:65
+msgid "No users with points found in WooCommerce Points and Rewards."
+msgstr "Aucun utilisateur avec des points trouvé dans WooCommerce Points et Récompenses."
+
+#. translators: %d is the number of users with points to migrate
+#: includes/integrations/class-migration.php:70
+#, php-format
+msgid "Found %d users with points to migrate from WooCommerce Points and Rewards to our loyalty system."
+msgstr "%d utilisateurs avec des points trouvés à migrer de WooCommerce Points et Récompenses vers notre système de fidélité."
+
+#: includes/integrations/class-migration.php:75
+msgid " <strong>Note:</strong> The points program must be enabled for migrations to work."
+msgstr " <strong>Note:</strong> Le programme de points doit être activé pour que les migrations fonctionnent."
+
+#: includes/integrations/class-migration.php:98
+msgid " <strong>Warning:</strong> This will run in background. Make sure to backup your database first."
+msgstr " <strong>Avertissement:</strong> Ceci s'exécutera en arrière-plan. Assurez-vous de sauvegarder votre base de données d'abord."
+
+#: includes/integrations/class-migration.php:154
+msgid "Migration is already running in background."
+msgstr "La migration s'exécute déjà en arrière-plan."
+
+#: includes/integrations/class-migration.php:163
+msgid "No users with points found to migrate."
+msgstr "Aucun utilisateur avec des points trouvé à migrer."
+
+#. translators: %d is the total number of users to process
+#: includes/integrations/class-migration.php:174
+#, php-format
+msgid "Migration started! Processing %d users in background. This page will show progress updates."
+msgstr "Migration démarrée! Traitement de %d utilisateurs en arrière-plan. Cette page affichera les mises à jour de progression."
+
+#. translators: %s is the number of points migrated
+#: includes/integrations/class-migration.php:309
+#, php-format
+msgid "Migrated from WooCommerce Points & Rewards (%s points)"
+msgstr "Migré depuis WooCommerce Points & Récompenses (%s points)"
+
+#: modules/points/class-points-checkout.php:1770
+msgid "Points Shipping Discount"
+msgstr "Remise Expédition Points"
+
+#. translators: %s: Points amount
+#: modules/points/class-points-checkout.php:779 modules/points/class-points-checkout.php:1089
+#, php-format
+msgid "Complete this purchase to earn up to %s"
+msgstr "Complétez cet achat pour gagner jusqu'à %s"
+
+#. translators: %s: Points label
+#: modules/points/class-points-checkout.php:785 modules/points/class-points-checkout.php:1094
+#, php-format
+msgid "Use your %s to redeem a discount on your next order."
+msgstr "Utilisez vos %s pour échanger une remise sur votre prochaine commande."
+
+#. translators: %1$s: Points amount, %2$s: Monetary value
+#: modules/points/class-points-checkout.php:953 modules/points/class-points-checkout.php:1006 modules/points/class-points-checkout.php:1070 modules/points/class-points-checkout.php:1192
+#, php-format
+msgid "You have %1$s points available (worth %2$s)"
+msgstr "Vous avez %1$s points disponibles (d'une valeur de %2$s)"
+
+#. translators: %s: Points label
+#: modules/points/class-points-checkout.php:1040
+#, php-format
+msgid "Minimum %s required"
+msgstr "Minimum %s requis"
+
+#: modules/points/class-points-checkout.php:1043
+msgid "Applying..."
+msgstr "Application..."
+
+#: modules/points/class-points-checkout.php:1044
+msgid "Apply Discount"
+msgstr "Appliquer la Remise"
+
+#: modules/points/class-points-checkout.php:1045
+msgid "Error applying discount"
+msgstr "Erreur lors de l'application de la remise"
+
+#: modules/points/class-points-checkout.php:1053 modules/points/class-points-checkout.php:1180
+msgid "Log in to view your points balance and discover rewards available for redemption."
+msgstr "Connectez-vous pour voir votre solde de points et découvrir les récompenses disponibles pour l'échange."
+
+#: modules/points/class-points-checkout.php:1054 modules/points/class-points-checkout.php:1184
+msgid "Log In"
+msgstr "Se Connecter"
+
+#. translators: %s: Points label
+#. translators: %s: Points amount
+#: modules/points/class-points-checkout.php:1059 modules/points/class-points-checkout.php:1141 modules/points/class-points-checkout.php:1169
+#, php-format
+msgid "Apply %s discount?"
+msgstr "Appliquer la remise %s?"
+
+#. translators: %s: Points label
+#. translators: %s: Points amount
+#: modules/points/class-points-checkout.php:1064 modules/points/class-points-checkout.php:1151
+#, php-format
+msgid "%s have been applied."
+msgstr "%s ont été appliqués."
+
+#: modules/points/class-points-checkout.php:1067 modules/points/class-points-checkout.php:1101 modules/points/class-points-checkout.php:1156
+msgid "Remove Discount"
+msgstr "Supprimer la Remise"
+
+#. translators: %s: Points label
+#. translators: %s: Points amount
+#: modules/points/class-points-checkout.php:1076 modules/points/class-points-checkout.php:1201
+#, php-format
+msgid "Enter the amount of %s you want to apply as discount for this order."
+msgstr "Entrez le montant de %s que vous souhaitez appliquer comme remise pour cette commande."
+
+#: modules/points/class-points-checkout.php:1079 modules/points/class-points-checkout.php:1209
+msgid "Enter amount"
+msgstr "Entrer le montant"
+
+#: modules/points/class-points-checkout.php:1080 modules/points/class-points-checkout.php:1213
+msgid "Apply"
+msgstr "Appliquer"
+
+#: modules/points/class-points-checkout.php:1100
+msgid "Removing..."
+msgstr "Suppression..."
+
+#: modules/points/class-points-checkout.php:1102
+msgid "Error removing discount"
+msgstr "Erreur lors de la suppression de la remise"
+
+#: modules/points/class-points-checkout.php:1715
+msgid "Points Applied"
+msgstr "Points Appliqués"
+
+#: modules/points/class-points-core.php:343
+msgid "Registration bonus"
+msgstr "Bonus d'inscription"
+
+#. translators: %s: Order ID
+#: modules/points/class-points-core.php:346
+#, php-format
+msgid "Order #%s"
+msgstr "Commande #%s"
+
+#. translators: %s: Order ID
+#: modules/points/class-points-core.php:346
+msgid "Order"
+msgstr "Commande"
+
+#. translators: %s: Order ID
+#: modules/points/class-points-core.php:349
+#, php-format
+msgid "Order #%s cancelled"
+msgstr "Commande #%s annulée"
+
+#. translators: %s: Order ID
+#: modules/points/class-points-core.php:349
+msgid "Order cancelled"
+msgstr "Commande annulée"
+
+#. translators: %s: Order ID
+#: modules/points/class-points-core.php:352
+#, php-format
+msgid "Order #%s refunded"
+msgstr "Commande #%s remboursée"
+
+#. translators: %s: Order ID
+#: modules/points/class-points-core.php:352
+msgid "Order refunded"
+msgstr "Commande remboursée"
+
+#: modules/points/class-points-core.php:354
+msgid "Facebook like"
+msgstr "J'aime Facebook"
+
+#: modules/points/class-points-core.php:356
+msgid "Twitter follow"
+msgstr "Suivre Twitter"
+
+#: modules/points/class-points-core.php:358
+msgid "Instagram like"
+msgstr "J'aime Instagram"
+
+#: modules/points/class-points-core.php:360
+msgid "TikTok like"
+msgstr "J'aime TikTok"
+
+#: modules/points/class-points-core.php:362
+msgid "Product review"
+msgstr "Avis produit"
+
+#: modules/points/class-points-core.php:364
+msgid "Birthday bonus"
+msgstr "Bonus anniversaire"
+
+#: modules/points/class-points-core.php:366
+msgid "Referral bonus"
+msgstr "Bonus parrainage"
+
+#: modules/points/class-points-core.php:370
+msgid "Imported points"
+msgstr "Points importés"
+
+#: modules/points/class-points-core.php:372
+msgid "Manual adjustment"
+msgstr "Ajustement manuel"
+
+#. translators: %d: Number of days of inactivity
+#: modules/points/class-points-expiry.php:154
+#, php-format
+msgid "Points expired due to %d days of inactivity"
+msgstr "Points expirés en raison de %d jours d'inactivité"
+
+#. translators: %s: Points label
+#: modules/points/class-points-hooks.php:326
+#, php-format
+msgid "%s earned:"
+msgstr "%s gagnés:"
+
+#: includes/admin/class-admin-menu.php:37 includes/admin/class-admin-menu.php:38 includes/class-loyalty-hooks.php:97 modules/points/class-points-hooks.php:363
+msgid "Loyalty Program"
+msgstr "Programme de Fidélité"
+
+#: modules/points/class-points-hooks.php:369
+msgid "Birthday"
+msgstr "Anniversaire"
+
+#: includes/class-loyalty-hooks.php:123
+msgid "This feature is only available to administrators in test mode."
+msgstr "Cette fonctionnalité n'est disponible que pour les administrateurs en mode test."
+
+#: modules/points/class-points-hooks.php:510
+msgid "Points Earned:"
+msgstr "Points Gagnés:"
+
+#: modules/points/class-points-hooks.php:515
+msgid "points"
+msgstr "points"
+
+#: modules/points/class-points-hooks.php:517
+msgid "Test Mode"
+msgstr "Mode Test"
+
+#: modules/points/class-points-hooks.php:520
+msgid "Not Awarded"
+msgstr "Non Attribué"
+
+#: modules/points/class-points-products.php:95 modules/points/class-points-products.php:396 modules/points/class-points-products.php:433
+msgid "Loyalty Points"
+msgstr "Points de Fidélité"
+
+#: modules/points/class-points-hooks.php:675
+msgid "You must be logged in to perform this action."
+msgstr "Vous devez être connecté pour effectuer cette action."
+
+#: modules/points/class-points-hooks.php:679
+msgid "Missing social action parameter."
+msgstr "Paramètre d'action sociale manquant."
+
+#: modules/points/class-points-hooks.php:684
+msgid "Invalid action."
+msgstr "Action invalide."
+
+#: modules/points/class-points-hooks.php:690
+msgid "You have already completed this action."
+msgstr "Vous avez déjà effectué cette action."
+
+#: modules/points/class-points-hooks.php:700
+msgid "Invalid or disabled action."
+msgstr "Action invalide ou désactivée."
+
+#: modules/points/class-points-hooks.php:707
+msgid "No points available for this action."
+msgstr "Aucun point disponible pour cette action."
+
+#: modules/points/class-points-hooks.php:723
+msgid "Points awarded successfully!"
+msgstr "Points attribués avec succès!"
+
+#: modules/points/class-points-products.php:119 modules/points/class-points-products.php:399 modules/points/class-points-products.php:437
+msgid "Disable Points"
+msgstr "Désactiver les Points"
+
+#: modules/points/class-points-products.php:120
+msgid "Check this to disable points earning for this product."
+msgstr "Cochez ceci pour désactiver le gain de points pour ce produit."
+
+#: modules/points/class-points-products.php:273
+msgid "Disable Points for this variation"
+msgstr "Désactiver les points pour cette variation"
+
+#: modules/points/class-points-products.php:436 modules/points/class-points-products.php:460
+msgid "— No Change —"
+msgstr "— Aucun Changement —"
+
+#: modules/points/class-points-products.php:438
+msgid "Enable Points"
+msgstr "Activer les Points"
+
+#: modules/points/class-points-products.php:446 modules/points/class-points-products.php:453
+msgid "No change"
+msgstr "Aucun changement"
+
+#: modules/points/class-points-redeem.php:40
+msgid "Please login to redeem points."
+msgstr "Veuillez vous connecter pour échanger des points."
+
+#: modules/points/class-points-redeem.php:54
+msgid "Invalid redemption ID."
+msgstr "ID d'échange invalide."
+
+#: modules/points/class-points-redeem.php:62
+msgid "User not found."
+msgstr "Utilisateur non trouvé."
+
+#: modules/points/class-points-core.php:512
+msgid "Invalid redemption reward."
+msgstr "Récompense d'échange invalide."
+
+#: modules/points/class-points-core.php:533
+msgid "Not enough points."
+msgstr "Points insuffisants."
+
+#. translators: %s: reward title/name
+#: modules/points/class-points-core.php:620
+#, php-format
+msgid "Redeemed points for %s"
+msgstr "Points échangés pour %s"
+
+#: modules/points/class-points-redeem.php:79
+msgid "Points redeemed successfully! Your coupon code is: "
+msgstr "Points échangés avec succès! Votre code coupon est: "
+
+#. translators: %s: reward title/name
+#: modules/points/class-points-core.php:549 templates/points-rewards.php:40
+#, php-format
+msgid "Loyalty reward: %s"
+msgstr "Récompense de fidélité: %s"
+
+#: templates/points-history.php:13
+msgid "Date"
+msgstr "Date"
+
+#: templates/points-history.php:14
+msgid "Reason"
+msgstr "Raison"
+
+#: templates/points-history.php:35
+msgid "You haven't earned any points yet."
+msgstr "Vous n'avez pas encore gagné de points."
+
+#: templates/points-page-guest.php:73
+msgid "Sign in to start earning and redeeming points!"
+msgstr "Connectez-vous pour commencer à gagner et échanger des points!"
+
+#: templates/points-page-guest.php:77
+msgid "Sign In"
+msgstr "Se Connecter"
+
+#: templates/points-page-guest.php:85 templates/points-page.php:91
+msgid "Earn Points"
+msgstr "Gagner des Points"
+
+#: templates/points-page-guest.php:93 templates/points-page.php:98
+msgid "Redeem Points"
+msgstr "Échanger des Points"
+
+#: templates/points-page.php:105
+msgid "My Rewards"
+msgstr "Mes Récompenses"
+
+#: templates/points-page.php:112
+msgid "Refer a Friend"
+msgstr "Parrainer un Ami"
+
+#: templates/points-redeem.php:40
+msgid "Redeem"
+msgstr "Échanger"
+
+#: templates/points-rewards.php:58
+msgid "off coupon"
+msgstr "coupon de remise"
+
+#. translators: %s: Formatted expiration date
+#: templates/points-rewards.php:65
+#, php-format
+msgid "Expires: %s"
+msgstr "Expire: %s"
+
+#: templates/points-rewards.php:79
+msgid "Used"
+msgstr "Utilisé"
+
+#: examples/example-admin-rank-notification.php:36
+msgid "(first rank)"
+msgstr "(premier rang)"
+
+#: examples/example-admin-rank-notification.php:38
+#, php-format
+msgid "[%1$s] User promoted to rank: %2$s"
+msgstr "[%1$s] Utilisateur promu au rang: %2$s"
+
+#: examples/example-admin-rank-notification.php:43
+#, php-format
+msgid "User %s (%s) was promoted from %s to %s.\n"
+msgstr "L'utilisateur %s (%s) est passé du rang %s au rang %s.\n"
+
+#: examples/example-auto-apply-coupons-on-renewal.php:148
+msgid "Loyalty coupon applied"
+msgstr "Coupon de fidélité appliqué"
+
+#. translators: 1: site name
+#: examples/example-monthly-tier-coupons.php:147
+#, php-format
+msgid "Your monthly %s reward is here"
+msgstr "Votre récompense mensuelle %s est arrivée"
+
+#. translators: 1: first name or display name, 2: coupon code, 3: amount, 4: expiry date
+#: examples/example-monthly-tier-coupons.php:153
+#, php-format
+msgid ""
+"Hi %1$s,\n"
+"\n"
+"As a thank you for being a valued member, here's your monthly coupon: %2$s\n"
+"\n"
+"Value: %3$s\n"
+"Expires: %4$s\n"
+"\n"
+"Use it at checkout on your next order."
+msgstr ""
+"Bonjour %1$s,\n"
+"\n"
+"Pour vous remercier d'être un membre fidèle, voici votre coupon mensuel: %2$s\n"
+"\n"
+"Valeur: %3$s\n"
+"Expire: %4$s\n"
+"\n"
+"Utilisez-le lors du paiement de votre prochaine commande."
+
+#: examples/example-monthly-tier-coupons.php:157
+msgid "No expiry"
+msgstr "Sans expiration"
+
+#: examples/example-one-time-redeem.php:43 includes/class-frontend-assets.php:52 templates/points-ranks.php:172
+msgid "Claimed"
+msgstr "Réclamé"
+
+#: examples/example-one-time-redeem.php:59
+msgid "You have already redeemed this reward."
+msgstr "Vous avez déjà échangé cette récompense."
+
+#. translators: 1: yearly cap, 2: remaining invites
+#: examples/example-per-rank-referral-invite-cap.php:138
+#, php-format
+msgid "You can send up to %1$d referral invitations per year. You have %2$d left this year."
+msgstr "Vous pouvez envoyer jusqu'à %1$d invitations de parrainage par an. Il vous en reste %2$d cette année."
+
+#: examples/example-rank-discount-and-auto-coupon.php:51
+msgid "Member"
+msgstr "Membre"
+
+#: examples/example-rank-discount-and-auto-coupon.php:54
+#, php-format
+msgid "%1$s discount (%2$d%%)"
+msgstr "Remise %1$s (%2$d%%)"
+
+#. translators: 1: max points, 2: cart subtotal
+#: examples/example-redeem-limit-by-order-amount.php:71
+#, php-format
+msgid "You can redeem up to %1$d points on an order of %2$s."
+msgstr "Vous pouvez échanger jusqu'à %1$d points sur une commande de %2$s."
+
+#: examples/example-restrict-rank-coupon-to-rank.php:34
+msgid "This coupon is only valid for the rank it was issued for."
+msgstr "Ce coupon n'est valable que pour le rang pour lequel il a été émis."
+
+#. translators: 1: rank name, 2: discount percent
+#: examples/example-tier-checkout-discounts.php:66
+#, php-format
+msgid "%1$s member discount (%2$s%%)"
+msgstr "Remise membre %1$s (%2$s%%)"
+
+#: includes/admin/class-points-backfill.php:97
+msgid "Backfill Loyalty Points"
+msgstr "Attribuer rétroactivement les points de fidélité"
+
+#: includes/admin/class-points-backfill.php:98
+msgid "Start Backfill"
+msgstr "Lancer l'attribution"
+
+#: includes/admin/class-points-backfill.php:99
+msgid "Award loyalty points for existing orders created on or after the selected date. Completed orders are awarded immediately; processing/on-hold orders get their points pre-calculated so they are awarded when they reach a completed state; guest orders store points that are claimed when the customer registers. This tool is safe to re-run — already-awarded orders are skipped. Emails and marketing sync are disabled while it runs."
+msgstr "Attribue des points de fidélité aux commandes existantes créées à partir de la date sélectionnée. Les commandes terminées sont créditées immédiatement ; les commandes en cours/en attente voient leurs points pré-calculés afin qu'ils soient attribués lorsqu'elles passent à l'état terminé ; les commandes d'invités stockent des points qui seront réclamés lorsque le client s'inscrira. Cet outil peut être relancé sans risque — les commandes déjà créditées sont ignorées. Les e-mails et la synchronisation marketing sont désactivés pendant son exécution."
+
+#: includes/admin/class-points-backfill.php:105
+msgid "Cancel Loyalty Points Backfill"
+msgstr "Annuler l'attribution rétroactive des points de fidélité"
+
+#: includes/admin/class-points-backfill.php:106
+msgid "Cancel Backfill"
+msgstr "Annuler l'attribution"
+
+#: includes/admin/class-points-backfill.php:107
+msgid "Stop a running backfill. Orders already processed keep their points; remaining orders are left untouched and can be processed by starting again."
+msgstr "Arrête une attribution en cours. Les commandes déjà traitées conservent leurs points ; les commandes restantes ne sont pas modifiées et pourront être traitées en relançant l'outil."
+
+#: includes/admin/class-points-backfill.php:128
+msgid "WooCommerce is not available."
+msgstr "WooCommerce n'est pas disponible."
+
+#: includes/admin/class-points-backfill.php:144
+msgid "Please choose a valid \"since\" date before starting the backfill."
+msgstr "Veuillez choisir une date « depuis » valide avant de lancer l'attribution."
+
+#: includes/admin/class-points-backfill.php:154
+msgid "The \"Place Order\" earning action is disabled, so no points would be awarded. Enable it under Loyalty > Points > Earning Actions, then run the backfill again."
+msgstr "L'action de gain « Passer commande » est désactivée, aucun point ne serait donc attribué. Activez-la dans Fidélité > Points > Actions de gain, puis relancez l'attribution."
+
+#: includes/admin/class-points-backfill.php:166
+msgid "A backfill is already running. Cancel it before starting a new one."
+msgstr "Une attribution est déjà en cours. Annulez-la avant d'en lancer une nouvelle."
+
+#. translators: %s: date
+#: includes/admin/class-points-backfill.php:185
+#, php-format
+msgid "No eligible orders found on or after %s. Nothing to backfill."
+msgstr "Aucune commande éligible trouvée à partir du %s. Rien à attribuer."
+
+#: includes/admin/class-points-backfill.php:193
+msgid "A backfill batch is already queued. Please wait for it to finish."
+msgstr "Un lot d'attribution est déjà en file d'attente. Veuillez attendre qu'il se termine."
+
+#. translators: 1: order count, 2: date
+#: includes/admin/class-points-backfill.php:215
+#, php-format
+msgid "Backfill started for %1$d order(s) created on or after %2$s. It runs in the background via Scheduled Actions — the progress line in the Backfill Loyalty Points row updates automatically, or check WooCommerce > Status > Scheduled Actions (hook: sewpgens_loyalty_backfill_batch)."
+msgstr "Attribution lancée pour %1$d commande(s) créée(s) à partir du %2$s. Elle s'exécute en arrière-plan via les actions planifiées — la ligne de progression de « Attribuer rétroactivement les points de fidélité » se met à jour automatiquement, ou consultez WooCommerce > État > Actions planifiées (hook: sewpgens_loyalty_backfill_batch)."
+
+#: includes/admin/class-points-backfill.php:244
+msgid "Backfill cancelled. Already-processed orders keep their points."
+msgstr "Attribution annulée. Les commandes déjà traitées conservent leurs points."
+
+#. translators: 1: processed, 2: total, 3: awarded, 4: guest
+#: includes/admin/class-points-backfill.php:705
+#, php-format
+msgid "Interrupted at %1$d of %2$d (%3$d awarded, %4$d guest). Click \"Start Backfill\" to resume — already-processed orders are skipped."
+msgstr "Interrompu à %1$d sur %2$d (%3$d attribuées, %4$d invités). Cliquez sur « Lancer l'attribution » pour reprendre — les commandes déjà traitées sont ignorées."
+
+#. translators: 1: processed, 2: total, 3: awarded, 4: guest
+#: includes/admin/class-points-backfill.php:714
+#, php-format
+msgid "Running — %1$d of %2$d processed (%3$d awarded, %4$d guest)."
+msgstr "En cours — %1$d sur %2$d traitées (%3$d attribuées, %4$d invités)."
+
+#. translators: 1: total, 2: awarded, 3: guest
+#: includes/admin/class-points-backfill.php:723
+#, php-format
+msgid "Done — %1$d processed (%2$d awarded, %3$d guest)."
+msgstr "Terminé — %1$d traitées (%2$d attribuées, %3$d invités)."
+
+#. translators: 1: processed, 2: total
+#: includes/admin/class-points-backfill.php:731
+#, php-format
+msgid "Cancelled — %1$d of %2$d processed."
+msgstr "Annulé — %1$d sur %2$d traitées."
+
+#: includes/admin/class-points-backfill.php:797
+msgid "Since:"
+msgstr "Depuis:"
+
+#. translators: 1: points that could not be deducted, 2: points the discount was based on
+#: includes/admin/class-refund-points.php:398
+#, php-format
+msgid "Loyalty: this order was paid after its redeemed points had been returned to the customer, but only part of them could be deducted again. %1$s of %2$s points are missing from the customer's balance - please review this order."
+msgstr "Fidélité: cette commande a été payée après que ses points échangés ont été restitués au client, mais seule une partie a pu être déduite à nouveau. %1$s points sur %2$s manquent au solde du client - veuillez vérifier cette commande."
+
+#. translators: %s: points deducted
+#: includes/admin/class-refund-points.php:416
+#, php-format
+msgid "Loyalty: %s redeemed points deducted again after the order was paid."
+msgstr "Fidélité: %s points échangés déduits à nouveau après le paiement de la commande."
+
+#: includes/admin/edd_licence/class-sewpgens-loyalty-licence.php:89 includes/admin/edd_licence/class-sewpgens-loyalty-licence.php:147 includes/admin/edd_licence/class-sewpgens-loyalty-licence.php:179
+msgid "An error occurred, please try again."
+msgstr "Une erreur s'est produite, veuillez réessayer."
+
+#: includes/admin/edd_licence/class-sewpgens-loyalty-licence.php:158 includes/admin/edd_licence/class-sewpgens-loyalty-licence.php:185
+#, php-format
+msgid "Your license key expired on %s. Renew your license to keep plugin secured."
+msgstr "Votre clé de licence a expiré le %s. Renouvelez votre licence pour garder l'extension sécurisée."
+
+#: includes/admin/edd_licence/class-sewpgens-loyalty-licence.php:163
+msgid "Your license key has been disabled."
+msgstr "Votre clé de licence a été désactivée."
+
+#: includes/admin/edd_licence/class-sewpgens-loyalty-licence.php:166
+msgid "Invalid license."
+msgstr "Licence invalide."
+
+#: includes/admin/edd_licence/class-sewpgens-loyalty-licence.php:170
+msgid "Your license is not active for this URL."
+msgstr "Votre licence n'est pas active pour cette URL."
+
+#: includes/admin/edd_licence/class-sewpgens-loyalty-licence.php:173
+#, php-format
+msgid "This appears to be an invalid license key for %s."
+msgstr "Cette clé de licence semble invalide pour %s."
+
+#: includes/admin/edd_licence/class-sewpgens-loyalty-licence.php:176
+msgid "Your license key has reached its activation limit."
+msgstr "Votre clé de licence a atteint sa limite d'activations."
+
+#: includes/admin/edd_licence/class-sewpgens-loyalty-licence.php:189
+msgid "License key is valid but not active. Hit save to activate it again."
+msgstr "La clé de licence est valide mais pas active. Cliquez sur Enregistrer pour la réactiver."
+
+#: includes/admin/edd_licence/class-sewpgens-loyalty-licence.php:191
+msgid "License key is "
+msgstr "La clé de licence est "
+
+#: includes/admin/edd_licence/EDD_SL_Plugin_Updater.php:202
+#, php-format
+msgid "There is a new version of %1$s available. %2$sView version %3$s details%4$s."
+msgstr "Une nouvelle version de %1$s est disponible. %2$sVoir les détails de la version %3$s%4$s."
+
+#: includes/admin/edd_licence/EDD_SL_Plugin_Updater.php:210
+#, php-format
+msgid "There is a new version of %1$s available. %2$sView version %3$s details%4$s or %5$supdate now%6$s."
+msgstr "Une nouvelle version de %1$s est disponible. %2$sVoir les détails de la version %3$s%4$s ou %5$smettre à jour maintenant%6$s."
+
+#: includes/admin/edd_licence/EDD_SL_Plugin_Updater.php:400
+msgid "You do not have permission to install plugin updates"
+msgstr "Vous n'avez pas la permission d'installer des mises à jour d'extensions"
+
+#: includes/admin/edd_licence/EDD_SL_Plugin_Updater.php:400
+msgid "Error"
+msgstr "Erreur"
+
+#: includes/class-coupon-service.php:17
+msgid "WooCommerce is not active."
+msgstr "WooCommerce n'est pas actif."
+
+#: includes/class-coupon-service.php:53
+msgid "Invalid user or email for coupon creation."
+msgstr "Utilisateur ou e-mail invalide pour la création du coupon."
+
+#: includes/class-emails.php:247
+msgid "Customer"
+msgstr "Client"
+
+#: includes/class-emails.php:305
+msgid "No additional rewards have been configured for this rank yet."
+msgstr "Aucune récompense supplémentaire n'a encore été configurée pour ce rang."
+
+#: includes/class-enrollment.php:189
+msgid "Join our Loyalty Program"
+msgstr "Rejoignez notre Programme de Fidélité"
+
+#: includes/class-enrollment.php:190
+msgid "Earn points on every purchase, unlock exclusive ranks with special rewards, and refer friends for bonus discounts. Join now and start saving!"
+msgstr "Gagnez des points à chaque achat, débloquez des rangs exclusifs avec des récompenses spéciales et parrainez vos amis pour obtenir des remises bonus. Inscrivez-vous maintenant et commencez à économiser!"
+
+#: includes/class-enrollment.php:191
+msgid "Join Now"
+msgstr "Rejoindre"
+
+#: includes/class-enrollment.php:213
+msgid "Please log in to join the loyalty program."
+msgstr "Veuillez vous connecter pour rejoindre le programme de fidélité."
+
+#: includes/class-enrollment.php:221
+msgid "Security check failed. Please refresh the page and try again."
+msgstr "Échec de la vérification de sécurité. Veuillez actualiser la page et réessayer."
+
+#: includes/class-enrollment.php:231 templates/points-page-enrollment.php:180
+msgid "Please accept the privacy policy to join the loyalty program."
+msgstr "Veuillez accepter la politique de confidentialité pour rejoindre le programme de fidélité."
+
+#: includes/class-enrollment.php:239
+msgid "You are already enrolled in the loyalty program."
+msgstr "Vous êtes déjà inscrit au programme de fidélité."
+
+#: includes/class-enrollment.php:250 templates/points-page-enrollment.php:214 templates/points-page-enrollment.php:221
+msgid "Something went wrong. Please try again."
+msgstr "Une erreur s'est produite. Veuillez réessayer."
+
+#: includes/class-frontend-assets.php:51
+msgid "Claiming..."
+msgstr "Réclamation..."
+
+#: includes/class-frontend-assets.php:53
+msgid "An error occurred while claiming rewards. Please try again."
+msgstr "Une erreur s'est produite lors de la réclamation des récompenses. Veuillez réessayer."
+
+#: includes/class-frontend-assets.php:54
+msgid "Failed to claim rewards."
+msgstr "Échec de la réclamation des récompenses."
+
+#: includes/class-frontend-assets.php:55
+msgid "Some rewards had issues:"
+msgstr "Certaines récompenses ont rencontré des problèmes:"
+
+#: includes/class-html-email.php:311
+msgid "Gold"
+msgstr "Or"
+
+#: includes/class-loyalty-hooks.php:142 includes/class-loyalty-hooks.php:151
+msgid "Sorry, the loyalty program is not available for your account. Please contact support if you believe this is an error."
+msgstr "Désolé, le programme de fidélité n'est pas disponible pour votre compte. Veuillez contacter le support si vous pensez qu'il s'agit d'une erreur."
+
+#. translators: %1$d is the number of users processed, %2$d is the total number of users
+#: includes/integrations/class-migration.php:82
+#, php-format
+msgid " <strong>Status:</strong> Migration is running in background. Processed %1$d of %2$d users so far."
+msgstr " <strong>Statut:</strong> La migration s'exécute en arrière-plan. %1$d utilisateurs traités sur %2$d jusqu'à présent."
+
+#. translators: %1$d is the number of successfully migrated users, %2$d is the number of errors
+#: includes/integrations/class-migration.php:92
+#, php-format
+msgid " <strong>Migration completed!</strong> Successfully migrated %1$d users with %2$d errors."
+msgstr " <strong>Migration terminée!</strong> %1$d utilisateurs migrés avec succès, %2$d erreurs."
+
+#. translators: %s: membership level name
+#: includes/integrations/class-paid-memberships-pro.php:90
+#, php-format
+msgid "Membership: %s"
+msgstr "Adhésion: %s"
+
+#: modules/points/class-points-checkout.php:638
+msgid "You no longer have enough points to redeem the applied loyalty discount. Please remove it and try again."
+msgstr "Vous n'avez plus assez de points pour la remise fidélité appliquée. Veuillez la supprimer et réessayer."
+
+#: modules/points/class-points-checkout.php:710
+msgid "Insufficient points balance for applied loyalty discount."
+msgstr "Solde de points insuffisant pour la remise fidélité appliquée."
+
+#: modules/points/class-points-checkout.php:711
+msgid "Not enough points to redeem the applied loyalty discount. Please remove it and try again."
+msgstr "Points insuffisants pour la remise fidélité appliquée. Veuillez la supprimer et réessayer."
+
+#: modules/points/class-points-core.php:368
+msgid "Membership bonus"
+msgstr "Bonus d'adhésion"
+
+#: modules/points/class-points-core.php:497
+msgid "Invalid user."
+msgstr "Utilisateur invalide."
+
+#. translators: %1$s: Product name, %2$d: Points earned, %3$s: Formatted price
+#: modules/points/class-points-hooks.php:532
+#, php-format
+msgid "→ %1$s: %2$d points (%3$s)"
+msgstr "→ %1$s: %2$d points (%3$s)"
+
+#: modules/points/class-points-products.php:137 modules/points/class-points-products.php:291
+msgid "Points Earning"
+msgstr "Gain de Points"
+
+#: modules/points/class-points-products.php:138
+msgid "How points are calculated for this product."
+msgstr "Mode de calcul des points pour ce produit."
+
+#: modules/points/class-points-products.php:140 modules/points/class-points-products.php:293
+msgid "Default (global settings)"
+msgstr "Par défaut (réglages globaux)"
+
+#: modules/points/class-points-products.php:141 modules/points/class-points-products.php:294
+msgid "Fixed points"
+msgstr "Points fixes"
+
+#: modules/points/class-points-products.php:142 modules/points/class-points-products.php:295
+msgid "Custom rate (per currency unit)"
+msgstr "Taux personnalisé (par unité monétaire)"
+
+#: modules/points/class-points-products.php:150 modules/points/class-points-products.php:304
+msgid "Points Amount"
+msgstr "Nombre de Points"
+
+#: modules/points/class-points-products.php:151
+msgid "Exact number of points earned when purchasing this product."
+msgstr "Nombre exact de points gagnés à l'achat de ce produit."
+
+#: modules/points/class-points-products.php:162 modules/points/class-points-products.php:318
+msgid "Points per Currency Unit"
+msgstr "Points par Unité Monétaire"
+
+#: modules/points/class-points-products.php:163
+msgid "Points per currency unit (e.g., 2 = 2 points per $1). Product price will be multiplied by this value."
+msgstr "Points par unité monétaire (ex.: 2 = 2 points par 1 $). Le prix du produit sera multiplié par cette valeur."
+
+#: modules/points/class-points-products.php:174
+msgid "Points-Only Purchase"
+msgstr "Achat Uniquement en Points"
+
+#: modules/points/class-points-products.php:175
+msgid "Check this to make this product purchasable ONLY with points (cannot be bought with money)."
+msgstr "Cochez ceci pour que ce produit soit achetable UNIQUEMENT avec des points (pas avec de l'argent)."
+
+#: modules/points/class-points-products.php:305
+msgid "Exact number of points earned for this variation."
+msgstr "Nombre exact de points gagnés pour cette variation."
+
+#: modules/points/class-points-products.php:319
+msgid "Points per currency unit (e.g., 2 = 2 points per $1)."
+msgstr "Points par unité monétaire (ex.: 2 = 2 points par 1 $)."
+
+#: modules/points/class-points-products.php:332
+msgid "Points-Only Purchase for this variation"
+msgstr "Achat uniquement en points pour cette variation"
+
+#: modules/points/class-points-products.php:403 modules/points/class-points-products.php:443
+msgid "Fixed Points"
+msgstr "Points Fixes"
+
+#: modules/points/class-points-products.php:409 modules/points/class-points-products.php:450
+msgid "Points per Currency"
+msgstr "Points par Unité Monétaire"
+
+#: modules/points/class-points-products.php:418 modules/points/class-points-products.php:457
+msgid "Points-Only"
+msgstr "Uniquement en Points"
+
+#: modules/points/class-points-products.php:461
+msgid "Yes"
+msgstr "Oui"
+
+#: modules/points/class-points-products.php:462
+msgid "No"
+msgstr "Non"
+
+#. translators: 1: points cost amount, 2: points label (singular or plural)
+#: modules/points/class-points-products.php:1210
+#, php-format
+msgid "Add to Cart for %1$d %2$s"
+msgstr "Ajouter au panier pour %1$d %2$s"
+
+#: modules/points/class-points-products.php:1296 modules/points/class-points-products.php:1712
+msgid "You must be logged in to purchase points-only products."
+msgstr "Vous devez être connecté pour acheter des produits uniquement en points."
+
+#. translators: 1: required points amount, 2: points label, 3: available points amount
+#: modules/points/class-points-products.php:1324 modules/points/class-points-products.php:1632 modules/points/class-points-products.php:1687
+#, php-format
+msgid "You do not have enough points. You need %1$d %2$s total but only have %3$d."
+msgstr "Vous n'avez pas assez de points. Il vous faut %1$d %2$s au total, mais vous n'en avez que %3$d."
+
+#. translators: 1: points amount, 2: points label
+#: modules/points/class-points-products.php:1368
+#, php-format
+msgid "%1$d %2$s will be applied to your order for this product."
+msgstr "%1$d %2$s seront appliqués à votre commande pour ce produit."
+
+#: modules/points/class-points-products.php:1666
+msgid "You must be logged in to update points-only products."
+msgstr "Vous devez être connecté pour modifier des produits uniquement en points."
+
+#. translators: 1: required points amount, 2: points label, 3: available points amount
+#: modules/points/class-points-products.php:1731
+#, php-format
+msgid "You do not have enough points to complete this order. You need %1$d %2$s but only have %3$d. Please update your cart."
+msgstr "Vous n'avez pas assez de points pour finaliser cette commande. Il vous faut %1$d %2$s, mais vous n'en avez que %3$d. Veuillez mettre à jour votre panier."
+
+#: modules/points/class-points-products.php:1755
+msgid "You must be logged in to purchase points-only products in your cart."
+msgstr "Vous devez être connecté pour acheter les produits uniquement en points de votre panier."
+
+#. translators: 1: required points amount, 2: points label, 3: available points amount
+#: modules/points/class-points-products.php:1769
+#, php-format
+msgid "You do not have enough points. You need %1$d %2$s but only have %3$d. Please update quantities or remove items."
+msgstr "Vous n'avez pas assez de points. Il vous faut %1$d %2$s, mais vous n'en avez que %3$d. Veuillez modifier les quantités ou retirer des articles."
+
+#. translators: %s: comma-separated list of product names
+#: modules/points/class-points-products.php:1894
+#, php-format
+msgid "%s has been removed from your cart as it can only be purchased with points."
+msgid_plural "The following products have been removed from your cart as they can only be purchased with points: %s"
+msgstr[0] "%s a été retiré de votre panier car il ne peut être acheté qu'avec des points."
+msgstr[1] "Les produits suivants ont été retirés de votre panier car ils ne peuvent être achetés qu'avec des points: %s"
+
+#: modules/points/class-points-roles.php:81
+msgid "You are not eligible to redeem points."
+msgstr "Vous n'êtes pas éligible à l'échange de points."
+
+#: modules/points/class-points-roles.php:98
+msgid "You are not eligible to use points at checkout."
+msgstr "Vous n'êtes pas éligible à l'utilisation de points lors du paiement."
+
+#: templates/points-rewards.php:41
+#, php-format
+msgid "Referral reward: %s"
+msgstr "Récompense de parrainage: %s"
+
+#. translators: %s: opening and closing <a> tag for privacy policy link
+#: templates/points-page-enrollment.php:146
+#, php-format
+msgid "I agree to the %1$sprivacy policy%2$s and consent to my data being processed for the loyalty program."
+msgstr "J'accepte la %1$spolitique de confidentialité%2$s et consens au traitement de mes données pour le programme de fidélité."
+
+#: templates/points-page-enrollment.php:188
+msgid "Joining..."
+msgstr "Inscription..."
+
+#: templates/points-page.php:119
+msgid "Ranks"
+msgstr "Rangs"
+
+#: templates/points-page.php:126
+msgid "Points History"
+msgstr "Historique des Points"
+
+#: templates/points-ranks.php:39
+msgid "Progress to Next Rank"
+msgstr "Progression vers le Rang Suivant"
+
+#. translators: %s: name of the next rank
+#: templates/points-ranks.php:42
+#, php-format
+msgid "Next: %s"
+msgstr "Suivant: %s"
+
+#. translators: %1$s: currency symbol, %2$s: formatted amount needed
+#: templates/points-ranks.php:47
+#, php-format
+msgid "%1$s%2$s more needed"
+msgstr "Encore %1$s%2$s nécessaires"
+
+#. translators: %s: formatted points amount needed
+#: templates/points-ranks.php:50
+#, php-format
+msgid "%s more points needed"
+msgstr "Encore %s points nécessaires"
+
+#: templates/points-ranks.php:116
+msgid "Current"
+msgstr "Actuel"
+
+#: templates/points-ranks.php:121
+msgid "Starting rank"
+msgstr "Rang de départ"
+
+#. translators: %1$s: currency symbol, %2$s: formatted milestone amount
+#: templates/points-ranks.php:126
+#, php-format
+msgid "Spend %1$s%2$s"
+msgstr "Dépensez %1$s%2$s"
+
+#. translators: %s: formatted milestone points amount
+#: templates/points-ranks.php:129
+#, php-format
+msgid "Earn %s points"
+msgstr "Gagnez %s points"
+
+#: templates/points-ranks.php:139
+msgid "Rewards & Benefits"
+msgstr "Récompenses & Avantages"
+
+#: templates/points-ranks.php:168
+msgid "Claim Rewards"
+msgstr "Réclamer les Récompenses"
+
+#: templates/points-ranks.php:180
+msgid "No special rewards for this rank yet."
+msgstr "Aucune récompense spéciale pour ce rang pour le moment."
+
+#: templates/points-ranks.php:189
+msgid "No ranks are currently available."
+msgstr "Aucun rang n'est disponible actuellement."
+
+#: templates/refer-a-friend.php:74
+msgid "in"
+msgstr "en"
+
+#: templates/refer-a-friend.php:97
+msgid "Referral Program"
+msgstr "Programme de Parrainage"
+
+#: templates/refer-a-friend.php:107
+#, php-format
+msgid "You have successfully referred %s person"
+msgid_plural "You have successfully referred %s people"
+msgstr[0] "Vous avez parrainé avec succès %s personne"
+msgstr[1] "Vous avez parrainé avec succès %s personnes"
+
+#: templates/refer-a-friend.php:123
+msgid "You receive"
+msgstr "Vous recevez"
+
+#: templates/refer-a-friend.php:125
+msgid "Friend receives"
+msgstr "Votre ami reçoit"
+
+#: templates/refer-a-friend.php:130
+msgid "The referral code is available only to customers who have at least one order."
+msgstr "Le code de parrainage est disponible uniquement pour les clients ayant passé au moins une commande."
+
+#: templates/refer-a-friend.php:136
+msgid "Invitation Link"
+msgstr "Lien d'Invitation"
+
+#: templates/refer-a-friend.php:155
+msgid "Invitation Code"
+msgstr "Code d'Invitation"
+
+#: templates/refer-a-friend.php:175
+msgid "Share via Email"
+msgstr "Partager par E-mail"
+
+#: templates/refer-a-friend.php:178 templates/refer-a-friend.php:302
+msgid "Friend's email"
+msgstr "E-mail de votre ami"
+
+#: templates/refer-a-friend.php:179 templates/refer-a-friend.php:308
+msgid "Friend's name"
+msgstr "Nom de votre ami"
+
+#: templates/refer-a-friend.php:183 templates/refer-a-friend.php:391 templates/refer-a-friend.php:407 templates/refer-a-friend.php:413
+msgid "Send Emails"
+msgstr "Envoyer les E-mails"
+
+#: templates/refer-a-friend.php:206
+msgid "Social Share"
+msgstr "Partage Social"
+
+#: templates/refer-a-friend.php:340
+msgid "Please enter at least one email address."
+msgstr "Veuillez saisir au moins une adresse e-mail."
+
+#: templates/refer-a-friend.php:348
+msgid "Please fill in all email fields."
+msgstr "Veuillez remplir tous les champs e-mail."
+
+#: templates/refer-a-friend.php:352
+msgid "Invalid email address."
+msgstr "Adresse e-mail invalide."
+
+#: templates/refer-a-friend.php:356
+msgid "Please fill in all name fields."
+msgstr "Veuillez remplir tous les champs de nom."
+
+#: templates/refer-a-friend.php:365
+msgid "Sending..."
+msgstr "Envoi..."
+
+#: templates/refer-a-friend.php:406
+msgid "Failed to send invites. Please try again."
+msgstr "Échec de l'envoi des invitations. Veuillez réessayer."
+
+#: templates/refer-a-friend.php:412
+msgid "Failed to send invites. Please check your connection and try again."
+msgstr "Échec de l'envoi des invitations. Veuillez vérifier votre connexion et réessayer."

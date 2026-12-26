@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<wpml-config>
+    <admin-texts>
+        <key name="sewpgens_loyalty_points_settings">
+            <key name="pointsNameSingular" />
+            <key name="pointsNamePlural" />
+            <key name="branding">
+                <key name="title" />
+                <key name="subtitle" />
+                <key name="pointsEarningTemplate" />
+                <key name="pointsReviewsEarningTemplate" />
+            </key>
+        </key>
+        <key name="sewpgens_loyalty_branding">
+            <key name="title" />
+            <key name="subtitle" />
+            <key name="pointsEarningTemplate" />
+            <key name="pointsReviewsEarningTemplate" />
+        </key>
+    </admin-texts>
+</wpml-config>
