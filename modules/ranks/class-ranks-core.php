@@ -662,8 +662,8 @@ class WPGL_Ranks_Core implements WPGL_Module
 	 */
 	public static function apply_rank_multiplier_to_points($points, $product)
 	{
-		// Get current user ID
-		$user_id = get_current_user_id();
+		// The signed-in customer, or the customer a staff member placed the order for
+		$user_id = WPGL_Points_Core::$calculating_for_user ?? get_current_user_id();
 
 		if (!$user_id) {
 			return $points; // No user, no multiplier

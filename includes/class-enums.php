@@ -27,6 +27,7 @@ class WPGL_Points_Source_Type
 	const TWITTER_FOLLOW = 'TWITTER_FOLLOW';
 	const INSTAGRAM_LIKE = 'INSTAGRAM_LIKE';
 	const TIKTOK_LIKE = 'TIKTOK_LIKE';
+	const TELEGRAM_JOIN = 'TELEGRAM_JOIN';
 
 	// Other actions
 	const REGISTRATION = 'REGISTRATION';

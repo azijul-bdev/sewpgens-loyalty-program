@@ -30,6 +30,12 @@ $is_guest = isset($is_guest_template) && $is_guest_template;
 	<ul class="sewpgens-loyalty-listing-earn" data-tab-content="earn">
 		<?php if (isset($earning_actions)): ?>
 			<?php foreach ($earning_actions as $action): ?>
+				<?php
+				// The Telegram action is added automatically; hide it until the store enters its channel URL.
+				if ($action['type'] === WPGL_Points_Source_Type::TELEGRAM_JOIN && empty($settings['telegramPageUrl'])) {
+					continue;
+				}
+				?>
 				<?php if ($action['enabled']): ?>
 					<li class="sewpgens-loyalty-listing-item <?php echo esc_attr($action['type']); ?>">
 						<?php
@@ -57,6 +63,10 @@ $is_guest = isset($is_guest_template) && $is_guest_template;
 									break;
 								case WPGL_Points_Source_Type::TIKTOK_LIKE:
 									$clickable_url = $settings['tiktokPageUrl'] ?? '';
+									$is_social_action = true;
+									break;
+								case WPGL_Points_Source_Type::TELEGRAM_JOIN:
+									$clickable_url = $settings['telegramPageUrl'] ?? '';
 									$is_social_action = true;
 									break;
 								case WPGL_Points_Source_Type::PLACE_ORDER:

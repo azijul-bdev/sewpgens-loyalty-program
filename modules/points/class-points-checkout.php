@@ -1574,8 +1574,8 @@ class WPGL_Points_Checkout
 			return;
 		}
 
-		// Check if user is allowed to earn points
-		$user_id = $order->get_user_id();
+		// Check if user is allowed to earn points. For orders placed by staff this is the customer.
+		$user_id = WPGL_Points_Core::get_order_points_user_id($order);
 		if ($user_id) {
 			// Test mode check - skip calculation for non-admin users
 			if (WPGL_Loyalty_Hooks::is_test_mode_active()) {
@@ -1627,6 +1627,11 @@ class WPGL_Points_Checkout
 		WPGL_Logger::points("Calculating points from order items", [
 			'order_id' => $order_id
 		]);
+
+		// The rank multiplier normally follows the signed-in user; on staff orders use the customer's.
+		if ($user_id !== (int) $order->get_user_id()) {
+			WPGL_Points_Core::$calculating_for_user = $user_id;
+		}
 
 		$item_details = [];
 		foreach ($order->get_items() as $item) {
@@ -1738,6 +1743,8 @@ class WPGL_Points_Checkout
 				}
 			}
 		}
+
+		WPGL_Points_Core::$calculating_for_user = null;
 
 		// Store total points in order meta
 		if ($total_points > 0) {

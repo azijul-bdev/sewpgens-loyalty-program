@@ -16,6 +16,7 @@ class WPGL_Points_Settings
 	const OPTION_EARNING_ACTIONS = 'sewpgens_loyalty_points_earning_actions';
 	const OPTION_DB_VERSION = 'sewpgens_loyalty_db_version';
 	const OPTION_EMAILS = 'sewpgens_loyalty_emails';
+	const OPTION_TELEGRAM_ACTION_ADDED = 'sewpgens_loyalty_telegram_action_added';
 
 	/**
 	 * Get default earning actions
@@ -135,6 +136,7 @@ class WPGL_Points_Settings
 			'twitterPageUrl' => '',
 			'instagramPageUrl' => '',
 			'tiktokPageUrl' => '',
+			'telegramPageUrl' => '',
 			'placeOrderPageUrl' => function_exists('wc_get_page_id') && function_exists('get_permalink') && did_action('wp_loaded') ? get_permalink(wc_get_page_id('shop')) : '',
 			'productReviewPageUrl' => function_exists('wc_get_page_id') && function_exists('get_permalink') && did_action('wp_loaded') ? get_permalink(wc_get_page_id('shop')) : '',
 
@@ -189,6 +191,48 @@ class WPGL_Points_Settings
 			'hidePointsBoxZeroBalance' => false,
 			'showPointsRedemptionOnCart' => false,
 		];
+	}
+
+	/**
+	 * Add the "Telegram join" earning action to the store's saved actions, once.
+	 *
+	 * Runs on load rather than on activation, because replacing the plugin's files (upload or
+	 * deploy) doesn't trigger activation. The flag makes it run a single time, so an action the
+	 * store later edits, disables or deletes is left alone. Customers don't see the action until
+	 * the Telegram Channel URL is set.
+	 *
+	 * @internal
+	 * @return void
+	 */
+	public static function maybe_add_telegram_action()
+	{
+		if (get_option(self::OPTION_TELEGRAM_ACTION_ADDED)) {
+			return;
+		}
+
+		$actions = get_option(self::OPTION_EARNING_ACTIONS, false);
+		if (!is_array($actions)) {
+			return; // Not set up yet: activation saves the defaults first.
+		}
+
+		// add_option() fails if another request got here first, so the action is never added twice.
+		if (!add_option(self::OPTION_TELEGRAM_ACTION_ADDED, '1')) {
+			return;
+		}
+
+		if (in_array(WPGL_Points_Source_Type::TELEGRAM_JOIN, array_column($actions, 'type'), true)) {
+			return;
+		}
+
+		$ids = array_map('intval', array_column($actions, 'id'));
+		$actions[] = [
+			'id' => ($ids ? max($ids) : 0) + 1,
+			'type' => WPGL_Points_Source_Type::TELEGRAM_JOIN,
+			'enabled' => true,
+			'title' => 'Join our Telegram channel',
+			'points' => 50
+		];
+		update_option(self::OPTION_EARNING_ACTIONS, $actions);
 	}
 
 	/**

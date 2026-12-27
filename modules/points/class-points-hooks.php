@@ -132,6 +132,10 @@ class WPGL_Points_Hooks
 				// Add awarded flag
 				$order->update_meta_data('_sewpgens_loyalty_points_awarded', true);
 				$order->update_meta_data('_sewpgens_loyalty_points_amount', $guest_points);
+				if ($order->get_user_id() && (int) $order->get_user_id() !== (int) $user_id) {
+					// Placed by staff: refunds must take the points back from this customer.
+					$order->update_meta_data(WPGL_Points_Core::ORDER_POINTS_OWNER_META, $user_id);
+				}
 				$order->save();
 			}
 		}
@@ -209,8 +213,10 @@ class WPGL_Points_Hooks
 			return;
 		}
 
-		// Get user ID from order
-		$user_id = $order->get_user_id();
+		// Customer who earns the points. Orders placed by a sales representative belong to the
+		// customer with the billing email, not to the representative's own account.
+		$user_id = WPGL_Points_Core::get_order_points_user_id($order);
+		$is_staff_order = $order->get_user_id() && $user_id !== (int) $order->get_user_id();
 
 		// If no user ID but assignToGuests is enabled, try to find user by email
 		if (!$user_id && $assign_to_guests) {
@@ -263,7 +269,20 @@ class WPGL_Points_Hooks
 
 			if ($points_actually_awarded) {
 				$order->update_meta_data('_sewpgens_loyalty_points_awarded', true);
+				if ($is_staff_order) {
+					$order->update_meta_data(WPGL_Points_Core::ORDER_POINTS_OWNER_META, $user_id);
+				}
 				$order->save();
+
+				if ($is_staff_order) {
+					$order->add_order_note(sprintf(
+						/* translators: 1: points awarded, 2: customer name, 3: customer user ID */
+						__('Loyalty: %1$s points awarded to %2$s (customer #%3$d) for this order placed by staff.', WPGENS_LOYALTY_TEXT_DOMAIN),
+						$total_points,
+						get_userdata($user_id)->display_name,
+						$user_id
+					));
+				}
 
 				WPGL_Logger::order("Successfully awarded points", [
 					'order_id' => $order_id,
@@ -718,14 +737,17 @@ class WPGL_Points_Hooks
 			wp_send_json_error(__('No points available for this action.', WPGENS_LOYALTY_TEXT_DOMAIN));
 		}
 
-		// Award points
-		do_action(
-			'sewpgens_loyalty_update_points',
+		// Award points. Called directly because the action returns nothing: when the award is refused
+		// (e.g. test mode) the customer must still be able to claim it later.
+		$result = WPGL_Database::update_user_points(
 			$user_id,
 			$points,
 			WPGL_Points_Activity_Type::EARN,
 			$social_action
 		);
+		if (is_wp_error($result)) {
+			wp_send_json_error(__('Points could not be awarded. Please try again later.', WPGENS_LOYALTY_TEXT_DOMAIN));
+		}
 
 		// Mark action as completed
 		$completed_actions[] = $social_action;

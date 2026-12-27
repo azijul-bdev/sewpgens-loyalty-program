@@ -4,7 +4,7 @@
  * Plugin Name: Seative Loyalty Program for WooCommerce
  * Plugin URI: #
  * Description: Complete loyalty and rewards program for WooCommerce
- * Version: 1.3.15
+ * Version: 1.3.16
  * Author: Seative
  * Author URI: #
  * Text Domain: sewpgens-loyalty-program
@@ -59,7 +59,7 @@ final class Loyalty_Plugin
 
 		// Plugin version
 		if (!defined('WPGENS_LOYALTY_VERSION')) {
-			define('WPGENS_LOYALTY_VERSION', '1.3.15');
+			define('WPGENS_LOYALTY_VERSION', '1.3.16');
 		}
 
 		// Database version
@@ -194,6 +194,7 @@ final class Loyalty_Plugin
 		WPGL_Enrollment::init();
 
 		// Initialize core modules
+		WPGL_Points_Settings::maybe_add_telegram_action();
 		WPGL_Points_Core::init();
 		WPGL_Ranks_Core::init();
 		WPGL_Referrals_Core::init();

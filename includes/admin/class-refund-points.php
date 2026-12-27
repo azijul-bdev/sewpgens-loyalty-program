@@ -98,8 +98,8 @@ class WPGL_Refund_Points
 			wp_send_json_error(['message' => 'Order not found']);
 		}
 
-		// Get user ID
-		$user_id = $order->get_user_id();
+		// Get user ID (the customer, also when a sales representative placed the order)
+		$user_id = WPGL_Points_Core::get_order_points_user_id($order);
 		if (!$user_id) {
 			wp_send_json_error(['message' => 'Order has no associated user']);
 		}
@@ -186,6 +186,10 @@ class WPGL_Refund_Points
 		$user_id = $order->get_user_id();
 		if (!$user_id) return;
 
+		// Earned points are taken back from whoever received them (the customer, on staff orders
+		// awarded to them); redeemed points go back to the order's user, who spent them.
+		$earner_id = (int) $order->get_meta(WPGL_Points_Core::ORDER_POINTS_OWNER_META) ?: $user_id;
+
 		// Check if points were already returned when order was in "failed" status
 		$already_restored = $order->get_meta('_sewpgens_loyalty_points_redeemed_pending');
 
@@ -201,7 +205,7 @@ class WPGL_Refund_Points
 			// Remove the earned points
 			do_action(
 				'sewpgens_loyalty_update_points',
-				$user_id,
+				$earner_id,
 				-$points_earned,
 				WPGL_Points_Activity_Type::DEDUCT,
 				WPGL_Points_Source_Type::ORDER_CANCELLED,
@@ -211,6 +215,7 @@ class WPGL_Refund_Points
 			// Remove the meta to prevent double deduction
 			$order->delete_meta_data('_sewpgens_loyalty_points_amount');
 			$order->delete_meta_data('_sewpgens_loyalty_points_awarded');
+			$order->delete_meta_data(WPGL_Points_Core::ORDER_POINTS_OWNER_META);
 		}
 
 		// Handle redeemed points restoration (skip if already restored on failed status)
@@ -264,6 +269,10 @@ class WPGL_Refund_Points
 		$user_id = $order->get_user_id();
 		if (!$user_id) return;
 
+		// Earned points are taken back from whoever received them (the customer, on staff orders
+		// awarded to them); redeemed points go back to the order's user, who spent them.
+		$earner_id = (int) $order->get_meta(WPGL_Points_Core::ORDER_POINTS_OWNER_META) ?: $user_id;
+
 		// Prevent double restoration if order goes to failed multiple times
 		if ($order->get_meta('_sewpgens_loyalty_points_redeemed_pending')) {
 			return;
@@ -280,7 +289,7 @@ class WPGL_Refund_Points
 
 			do_action(
 				'sewpgens_loyalty_update_points',
-				$user_id,
+				$earner_id,
 				-$points_earned,
 				WPGL_Points_Activity_Type::DEDUCT,
 				WPGL_Points_Source_Type::ORDER_CANCELLED,
@@ -289,6 +298,7 @@ class WPGL_Refund_Points
 
 			$order->delete_meta_data('_sewpgens_loyalty_points_amount');
 			$order->delete_meta_data('_sewpgens_loyalty_points_awarded');
+			$order->delete_meta_data(WPGL_Points_Core::ORDER_POINTS_OWNER_META);
 		}
 
 		// Handle redeemed points - return them but keep backup for potential payment retry
@@ -434,6 +444,10 @@ class WPGL_Refund_Points
 		$user_id = $order->get_user_id();
 		if (!$user_id) return;
 
+		// Earned points are taken back from whoever received them (the customer, on staff orders
+		// awarded to them); redeemed points go back to the order's user, who spent them.
+		$earner_id = (int) $order->get_meta(WPGL_Points_Core::ORDER_POINTS_OWNER_META) ?: $user_id;
+
 		if (!apply_filters('sewpgens_loyalty_handle_refund_points', true, $order_id, $user_id)) {
 			return;
 		}
@@ -473,7 +487,7 @@ class WPGL_Refund_Points
 
 					do_action(
 						'sewpgens_loyalty_update_points',
-						$user_id,
+						$earner_id,
 						-$points_to_remove,
 						WPGL_Points_Activity_Type::DEDUCT,
 						WPGL_Points_Source_Type::ORDER_REFUNDED,
@@ -550,6 +564,10 @@ class WPGL_Refund_Points
 		$user_id = $order->get_user_id();
 		if (!$user_id) return;
 
+		// Earned points are taken back from whoever received them (the customer, on staff orders
+		// awarded to them); redeemed points go back to the order's user, who spent them.
+		$earner_id = (int) $order->get_meta(WPGL_Points_Core::ORDER_POINTS_OWNER_META) ?: $user_id;
+
 		/**
 		 * Filter to completely disable automatic points handling on refund.
 		 * Return false to disable all automatic points adjustments when an order is refunded.
@@ -593,7 +611,7 @@ class WPGL_Refund_Points
 				// Remove the proportional amount of points
 				do_action(
 					'sewpgens_loyalty_update_points',
-					$user_id,
+					$earner_id,
 					-$points_to_remove,
 					WPGL_Points_Activity_Type::DEDUCT,
 					WPGL_Points_Source_Type::ORDER_REFUNDED,

@@ -944,6 +944,7 @@ class WPGL_Database
 			$wpdb->query("DELETE FROM {$wpdb->postmeta} WHERE meta_key IN (
 				'_sewpgens_loyalty_guest_points',
 				'_sewpgens_loyalty_points_awarded',
+				'_sewpgens_loyalty_points_owner_id',
 				'_sewpgens_loyalty_points_amount',
 				'_sewpgens_loyalty_points_rate',
 				'_sewpgens_loyalty_points_redeemed',
